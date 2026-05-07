@@ -1,0 +1,46 @@
+<header class="navbar bg-body-tertiary">
+  <div class="container-fluid fixed-top">
+    <a class="navbar-brand" href="/">
+      <img
+        src="logo.png"
+        alt="Logo"
+        title="Unju"
+        width="140"
+        height="auto"
+        class="d-inline-block align-text-top ms-5"
+      />
+    </a>
+    <ul class="nav justify-content-end">
+      <li class="nav-item">
+        <a
+          class="nav-link active"
+          aria-current="page"
+          href="/punto1"
+          routerLink="/"
+          routerLinkActive="bg-info-subtle text-info-emphasis rounded-2"
+          [routerLinkActiveOptions]="{ exact: true }"
+          >Punto1</a
+        >
+      </li>
+      <li class="nav-item">
+        <a
+          class="nav-link"
+          routerLink="/punto2"
+          routerLinkActive="bg-info-subtle text-info-emphasis rounded-2"
+          >Punto2</a
+        >
+      </li>
+      <li class="nav-item">
+        <a
+          class="nav-link"
+          routerLink="/punto2"
+          routerLinkActive="bg-info-subtle text-info-emphasis rounded-2"
+          >Punto3</a
+        >
+      </li>
+      <li class="nav-item">
+        <a class="nav-link disabled" aria-disabled="true">Servicio</a>
+      </li>
+    </ul>
+  </div>
+</header>
