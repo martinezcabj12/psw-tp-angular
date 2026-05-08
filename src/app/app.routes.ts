@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { Punto1PageComponent } from './pages/punto1/punto1.component';
-import { Punto2PageComponent } from './pages/punto2/punto2.componet';
+import { Punto2PageComponent } from './pages/punto2/punto2.component';
 
 export const routes: Routes = [
   //Punto 1
