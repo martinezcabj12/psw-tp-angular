@@ -1,0 +1,69 @@
+<div class="container py-5">
+  <div class="card shadow border-0 mx-auto" style="max-width: 600px; background-color: #f8f9fa">
+    <div class="card-header bg-white border-bottom-0 pt-4 text-center">
+      <h1 class="text-primary fw-bold mb-0">TARJETA DE MEMORIA</h1>
+      <p class="text-muted">
+        Intentos restantes:
+        <span class="badge rounded-pill bg-danger">{{ attempts() }}</span>
+      </p>
+    </div>
+
+    <div class="card-body">
+      @if (isGameWon()) {
+        <div class="alert alert-success text-center animate__animated animate__pulse">
+          <h4 class="alert-heading">¡Excelente! 🌸</h4>
+          <p>Has encontrado todas las parejas.</p>
+        </div>
+      }
+
+      @if (isGameOver()) {
+        <div class="alert alert-danger text-center">
+          <h4 class="alert-heading">Game Over 💀</h4>
+          <p>Te has quedado sin intentos.</p>
+        </div>
+      }
+
+      <div class="row g-3 px-2">
+        @for (card of cards(); track card.id) {
+          <div class="col-3">
+            <div
+              class="card text-center shadow-sm border-0"
+              (click)="onCardClick(card)"
+              [class.bg-primary]="!card.isFlipped && !card.isMatched"
+              [class.text-white]="!card.isFlipped && !card.isMatched"
+              [class.bg-info]="card.isFlipped && !card.isMatched"
+              [class.bg-light]="card.isMatched"
+              [class.is-flipped]="card.isFlipped"
+              [style.cursor]="card.isFlipped || card.isMatched ? 'default' : 'pointer'"
+              style="height: 100px; transition: all 0.3s ease"
+            >
+              <div class="card-body d-flex align-items-center justify-content-center p-0">
+                @if (card.isFlipped || card.isMatched) {
+                  <span class="h2 mb-0">{{ card.value }}</span>
+                } @else {
+                  <span class="h2 mb-0 text-white-50">?</span>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="card-footer bg-white border-top-0 pb-4 d-flex justify-content-center gap-2">
+      @if (cards().length === 0) {
+        <button class="btn btn-lg btn-success px-4" (click)="inicializarTablero()">INICIAR</button>
+      } @else {
+        <button class="btn btn-outline-secondary" (click)="inicializarTablero()">REINICIAR</button>
+
+        <button
+          class="btn btn-warning px-4 fw-bold"
+          [disabled]="selectCard().length !== 2"
+          (click)="verificarIntento()"
+        >
+          COMPROBAR
+        </button>
+      }
+    </div>
+  </div>
+</div>
