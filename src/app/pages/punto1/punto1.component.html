@@ -1,6 +1,6 @@
 <div id="carouselExampleCaptions" class="carousel slide">
   <div class="carousel-indicators">
-    @for (event of eventos(); track event.id; let i = $index) {
+    @for (event of eventos(); track event.nombre; let i = $index) {
       <button
         type="button"
         data-bs-target="#carouselExampleCaptions"
@@ -12,13 +12,12 @@
     }
   </div>
   <div class="carousel-inner">
-    @for (event of eventos(); track event.id) {
-      <div class="carousel-item" [class.active]="$first">
-        <!-- Fix: Arreglar alturas de las images -->
-        <img src="{{ event.img }}" class="d-block w-100" alt="..." />
+    @for (event of eventos(); track event.nombre) {
+      <div class="carousel-item " [class.active]="$first">
+        <img src="{{ event.img }}" class="img-fluid d-block mx-auto" alt="{{event.nombre}}" />
         <div class="carousel-caption d-none d-md-block">
-          <h5>{{ event.nombre }}</h5>
-          <p>{{ event.descripcion }}</p>
+          <h1 class="h1 text-white text-uppercase font-weight-bold ">{{ event.nombre }}</h1>
+          <p class="text-white">{{ event.descripcion }}</p>
         </div>
       </div>
     }
