@@ -1,0 +1,88 @@
+<div class="card shadow-sm">
+  <div class="card-header bg-primary text-white">
+    <h4 class="mb-0">Nueva Inscripción</h4>
+  </div>
+  <div class="card-body">
+    <!-- Vinculamos el FormGroup -->
+    <form [formGroup]="miFormulario" (ngSubmit)="registrar()">
+      <div class="row g-3">
+        <!-- DNI -->
+        <div class="col-md-6">
+          <label class="form-label">DNI</label>
+          <input
+            type="number"
+            formControlName="dni"
+            class="form-control"
+            placeholder="Ej: 40123456"
+          />
+        </div>
+
+        <!-- Email -->
+        <div class="col-md-6">
+          <label class="form-label">Email</label>
+          <input
+            type="email"
+            formControlName="email"
+            class="form-control"
+            placeholder="nombre@correo.com"
+          />
+        </div>
+
+        <!-- Curso -->
+        <div class="col-md-12">
+          <label class="form-label">Curso</label>
+          <input
+            type="text"
+            formControlName="curso"
+            class="form-control"
+            placeholder="Nombre del curso"
+          />
+        </div>
+
+        <!-- Precio Base (Dispara el cálculo) -->
+        <div class="col-md-6">
+          <label class="form-label">Precio Base</label>
+          <input
+            type="number"
+            formControlName="precio"
+            class="form-control"
+            (change)="actualizarCalculo()"
+          />
+        </div>
+
+        <!-- Categoría Alumno (Dispara el cálculo) -->
+        <div class="col-md-6">
+          <label class="form-label">Tipo de Alumno</label>
+          <select
+            formControlName="categoriaAlumno"
+            class="form-select"
+            (change)="actualizarCalculo()"
+          >
+            <option value="">Seleccione una opción...</option>
+            <option value="Estudiante">Estudiante (35% Desc)</option>
+            <option value="Egresado">Egresado (50% Desc)</option>
+            <option value="Particular">Particular (Sin Desc)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- SECCIÓN DEL PRECIO TOTAL  -->
+      <!-- Solo se muestra si el precio es > 0 y se eligió una categoría -->
+      @if (
+        miFormulario.controls.precio.value > 0 && miFormulario.controls.categoriaAlumno.value !== ''
+      ) {
+        <div class="mt-4 p-3 bg-light border rounded">
+          <label class="fw-bold text-success">
+            Precio Final a Cobrar: {{ precioCalculado | currency: 'ARS' : 'symbol' : '1.2-2' }}
+          </label>
+        </div>
+      }
+
+      <div class="mt-4 d-grid">
+        <button type="submit" [disabled]="miFormulario.invalid" class="btn btn-primary btn-lg">
+          REGISTRAR INSCRIPCIÓN
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

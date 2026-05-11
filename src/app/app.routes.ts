@@ -1,5 +1,10 @@
 import { Routes } from '@angular/router';
-import { Punto1PageComponent, Punto2PageComponent, Punto3PageComponent } from './pages';
+import {
+  Punto1PageComponent,
+  Punto2PageComponent,
+  Punto3PageComponent,
+  ServicePageComponent,
+} from './pages';
 
 export const routes: Routes = [
   {
@@ -13,6 +18,10 @@ export const routes: Routes = [
   {
     path: 'punto3',
     component: Punto3PageComponent,
+  },
+  {
+    path: 'service',
+    component: ServicePageComponent,
   },
   {
     path: '**',

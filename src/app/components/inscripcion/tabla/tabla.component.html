@@ -1,0 +1,90 @@
+<div class="mt-4">
+  <!-- SECCIÓN DE RESUMEN -->
+  <div class="row mb-4">
+    <div class="col-md-3">
+      <div class="card text-center border-primary">
+        <div class="card-body">
+          <h6>Total General</h6>
+          <h3 class="text-primary">{{ inscripcionService.totalInscriptos() }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-center border-info">
+        <div class="card-body">
+          <h6>Estudiantes</h6>
+          <h3 class="text-info">{{ inscripcionService.resumenPorCategory().estudiante }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-center border-warning">
+        <div class="card-body">
+          <h6>Egresados</h6>
+          <h3 class="text-warning">{{ inscripcionService.resumenPorCategory().egresado }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-center border-secondary">
+        <div class="card-body">
+          <h6>Particulares</h6>
+          <h3 class="text-secondary">{{ inscripcionService.resumenPorCategory().particular }}</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLA DE DATOS -->
+  <div class="table-responsive shadow-sm rounded">
+    <table class="table table-hover align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>DNI</th>
+          <th>Email</th>
+          <th>Curso</th>
+          <th>Categoría</th>
+          <th>Fecha</th>
+          <th>Precio Final</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of inscriptos(); track item.dni) {
+          <tr>
+            <td>{{ item.dni }}</td>
+            <td>{{ item.email }}</td>
+            <td>{{ item.curso }}</td>
+            <td>
+              <span
+                class="badge"
+                [ngClass]="{
+                  'bg-info': item.categoriaAlumno === 'Estudiante',
+                  'bg-warning': item.categoriaAlumno === 'Egresado',
+                  'bg-secondary': item.categoriaAlumno === 'Particular',
+                }"
+              >
+                {{ item.categoriaAlumno }}
+              </span>
+            </td>
+            <!-- PIPE DE FECHA dd/MM/yyyy -->
+            <td>{{ item.fechaInscripcion | date: 'dd/MM/yyyy' }}</td>
+            <!-- PIPE DE PRECIO -->
+            <td class="fw-bold">{{ item.precio | currency: 'ARS' : 'symbol' : '1.2-2' }}</td>
+            <td>
+              <button class="btn btn-sm btn-outline-danger" (click)="eliminar(item.dni)">
+                Eliminar
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="7" class="text-center py-4 text-muted">
+              No hay inscripciones registradas.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
