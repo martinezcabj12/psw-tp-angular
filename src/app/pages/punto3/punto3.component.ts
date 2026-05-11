@@ -1,5 +1,5 @@
 import { Component, computed, signal } from '@angular/core';
-import { CardMemory } from '../../interfaces/cardMemory.interface';
+import { CardMemory } from '../../interfaces';
 
 @Component({
   templateUrl: './punto3.component.html',
